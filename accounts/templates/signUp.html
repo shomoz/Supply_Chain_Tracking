@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+
+{% block title %}Register | Warehouse administration{% endblock %}
+{% block crumb %}Register{% endblock %}
+
+{% block content %}
+<h2>Create an account</h2>
+
+<form method="post" novalidate>
+  {% csrf_token %}
+
+  {% if form.errors %}
+    <p class="errornote">Please correct the errors below.</p>
+  {% endif %}
+
+  <fieldset>
+    <legend>Account details</legend>
+
+    {% for field in form %}
+      <div class="row {% if field.errors %}has-error{% endif %}">
+        {{ field.label_tag }}
+        <div>
+          {{ field }}
+          {% if field.errors %}
+            <ul class="errorlist">
+              {% for error in field.errors %}<li>{{ error }}</li>{% endfor %}
+            </ul>
+          {% endif %}
+          {% if field.help_text %}<small>{{ field.help_text }}</small>{% endif %}
+        </div>
+      </div>
+    {% endfor %}
+  </fieldset>
+
+  <div class="submit">
+    <button type="submit" class="btn">Register</button>
+    <span class="alt-link">Already have an account? <a href="{% url 'signIn' %}">Log in</a></span>
+  </div>
+</form>
+{% endblock %}

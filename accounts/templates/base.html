@@ -1,0 +1,40 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Warehouse administration{% endblock %}</title>
+  <link rel="stylesheet" href="{% static 'css/auth.css' %}">
+  <script src="{% static 'js/theme.js' %}"></script>
+</head>
+<body>
+
+<header>
+  <h1><a href="/">Warehouse administration</a></h1>
+
+  <div class="theme-switch" role="group" aria-label="Theme">
+    <button type="button" class="theme-btn" data-theme="auto" aria-pressed="false">Auto</button>
+    <button type="button" class="theme-btn" data-theme="light" aria-pressed="false">Light</button>
+    <button type="button" class="theme-btn" data-theme="dark" aria-pressed="false">Dark</button>
+  </div>
+</header>
+
+<div class="crumbs">
+  <a href="/">Home</a> &rsaquo; {% block crumb %}{% endblock %}
+</div>
+
+<main class="{% block main_class %}{% endblock %}">
+  {% if messages %}
+    <ul class="messages">
+      {% for message in messages %}
+        <li class="{{ message.tags }}">{{ message }}</li>
+      {% endfor %}
+    </ul>
+  {% endif %}
+
+  {% block content %}{% endblock %}
+</main>
+
+</body>
+</html>

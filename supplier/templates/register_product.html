@@ -1,0 +1,107 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Register product | Warehouse administration</title>
+  <link rel="stylesheet" href="{% static 'css/register_product.css' %}">
+  <script src="{% static 'js/theme.js' %}"></script>
+</head>
+<body>
+
+<header>
+  <h1><a href="/">Register Your Product</a></h1>
+
+  <div class="theme-switch" role="group" aria-label="Theme">
+    <button type="button" class="theme-btn" data-theme="auto" aria-pressed="false">Auto</button>
+    <button type="button" class="theme-btn" data-theme="light" aria-pressed="false">Light</button>
+    <button type="button" class="theme-btn" data-theme="dark" aria-pressed="false">Dark</button>
+  </div>
+  
+</header>
+
+<div class="crumbs">
+  <a href="/">Home</a> &rsaquo; Products &rsaquo; Register product
+</div>
+
+<main>
+  <h2>Register product</h2>
+
+  <form method="post" action="{% url 'submit_product' %}">
+    {% csrf_token %}
+
+    <fieldset>
+      <legend>Customer details</legend>
+
+      <div class="row">
+        <label for="customer_name">Name:</label>
+        <div><input type="text" id="customer_name" name="customer_name" maxlength="200" required=></div>
+      </div>
+
+      <div class="row">
+        <label for="customer_email">Email address:</label>
+        <div>
+          <input type="email" id="customer_email" name="customer_email" required>
+          <small>Must belong to an already registered customer.</small>
+        </div>
+      </div>
+
+      <div class="row">
+        <label for="customer_phone_number">Phone number:</label>
+        <div><input type="tel" id="customer_phone_number" name="customer_phone_number" maxlength="10" required></div>
+      </div>
+
+      <div class="row">
+        <label for="customer_address">Address:</label>
+        <div><textarea id="customer_address" name="customer_address" rows="3" required></textarea></div>
+      </div>
+
+      <div class="row">
+        <label for="customer_city">City:</label>
+        <div><input type="text" id="customer_city" name="customer_city" maxlength="100" required></div>
+      </div>
+
+      <div class="row">
+        <label for="customer_pin_code">PIN code:</label>
+        <div>
+          <input type="text" id="customer_pin_code" name="customer_pin_code"
+                 inputmode="numeric" pattern="[0-9]{6}" maxlength="6" required>
+          <small>6-digit PIN code.</small>
+        </div>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>Product details</legend>
+
+      <div class="row">
+        <label for="product_name">Product name:</label>
+        <div><input type="text" id="product_name" name="product_name" maxlength="200" required></div>
+      </div>
+
+      <div class="row">
+        <label for="quantity">Quantity:</label>
+        <div>
+          <input type="number" id="quantity" name="quantity" min="1" step="1" required>
+          <small>Number of units.</small>
+        </div>
+      </div>
+
+      <div class="row">
+        <label for="price">Price:</label>
+        <div>
+          <input type="number" id="price" name="price" min="0" step="0.01" required>
+          <small>Price per unit.</small>
+        </div>
+      </div>
+    </fieldset>
+
+    <div class="submit">
+      <button type="submit" class="btn">Register</button>
+    </div>
+  </form>
+</main>
+
+</body>
+</html>
