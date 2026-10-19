@@ -14,6 +14,8 @@ def get_customer(request):
         request.session.flush()
         return None
 
+    return customer
+
 
 def search_product(request):
     # Auth check
