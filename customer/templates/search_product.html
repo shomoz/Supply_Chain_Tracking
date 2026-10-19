@@ -1,0 +1,130 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Track product | Track Your Package</title>
+  <link rel="stylesheet" href="{% static 'css/search_product.css' %}">
+  <script src="{% static 'js/theme.js' %}"></script>
+</head>
+<body>
+
+<div id="container">
+
+  <header id="header">
+    <div id="branding">
+      <h1 id="site-name"><a href="/">Track Your Package</a></h1>
+    </div>
+
+    <div id="user-tools">
+      {% if customer %}
+        Welcome, <strong>{{ customer.email }}</strong>.
+      {% endif %}
+      <a href="/">View site</a>
+
+      <span class="theme-switch" role="group" aria-label="Theme">
+        <button type="button" class="theme-btn" data-theme="auto" aria-pressed="false">Auto</button>
+        <button type="button" class="theme-btn" data-theme="light" aria-pressed="false">Light</button>
+        <button type="button" class="theme-btn" data-theme="dark" aria-pressed="false">Dark</button>
+      </span>
+    </div>
+  </header>
+
+  <nav class="breadcrumbs" aria-label="Breadcrumbs">
+    <a href="/">Home</a> &rsaquo; <span>Orders</span> &rsaquo; Track product
+  </nav>
+
+  <main id="content">
+    <h1 class="page-title">Track product</h1>
+
+    {% if error %}
+      <p class="errornote" role="alert">{{ error }}</p>
+    {% endif %}
+
+    <form method="post" id="search-form" novalidate>
+      {% csrf_token %}
+
+      <fieldset class="module aligned">
+        <h2>Search by tracking ID</h2>
+
+        <div class="form-row">
+          <label for="Order_id" class="required">Tracking ID:</label>
+          <div class="field-box">
+            <input
+              type="text"
+              id="Order_id"
+              name="Order_id"
+              maxlength="100"
+              autocomplete="off"
+              autofocus
+              required
+              value="{{ request.POST.Order_id|default:'' }}"
+            >
+            <p class="help">Enter the tracking ID you received for your order.</p>
+            <p class="field-error" id="client-error" role="alert" hidden></p>
+          </div>
+        </div>
+      </fieldset>
+
+      <div class="submit-row">
+        <button type="button" class="button secondary" id="clear-btn">Clear</button>
+        <button type="submit" class="button default" id="search-btn">Search</button>
+      </div>
+    </form>
+
+    {% if product %}
+      <section class="module result" aria-live="polite">
+        <h2>Product found</h2>
+
+        <table>
+          <tbody>
+            <tr>
+              <th scope="row">Tracking ID</th>
+              <td>{{ product.tracking_id }}</td>
+            </tr>
+            <tr>
+              <th scope="row">Product name</th>
+              <td>{{ product.product_name }}</td>
+            </tr>
+            <tr>
+              <th scope="row">Quantity</th>
+              <td>{{ product.quantity }}</td>
+            </tr>
+            <tr>
+              <th scope="row">Price per unit</th>
+              <td>{{ product.price }}</td>
+            </tr>
+            {% if product.status %}
+              <tr>
+                <th scope="row">Status</th>
+                <td>
+                  {% if product.status == "Registered" %}
+                      <span class="badge registered">Package has been shipped by the supplier</span>
+                  {% elif product.status == "Received" %}
+                      <span class="badge received">Received at Warehouse</span>
+                  {% elif product.status == "Stored" %}
+                      <span class="badge stored">Stored at Warehouse</span>
+                  {% elif product.status == "Dispatched" %}
+                      <span class="badge dispatched">Shipped from Warehouse</span>
+                  {% elif product.status == "Transit" %}
+                      <span class="badge transit">In Transit</span>
+                  {% elif product.status == "Delivered" %}
+                      <span class="badge delivered">Delivered</span>
+                  {% else %}
+                      <span class="badge">{{ product.status }}</span>
+                  {% endif %}
+
+                </td>
+              </tr>
+            {% endif %}
+          </tbody>
+        </table>
+      </section>
+    {% endif %}
+  </main>
+
+</div>
+
+</body>
+</html>

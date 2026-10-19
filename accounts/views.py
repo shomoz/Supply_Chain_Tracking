@@ -87,7 +87,7 @@ def signIn(request):
                 request.session["user_id"]=user.pk
                 request.session["user_role"]=role
                 request.session["user_email"]=email
-                return HttpResponse("Succesfull!!")
+                return redirect("search_product")
         elif (role=="supplier"):
             user = Supplier.objects.filter(email=email).first()
             if (user and check_password(password,user.password)):

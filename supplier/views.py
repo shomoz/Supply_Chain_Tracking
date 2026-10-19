@@ -54,7 +54,7 @@ def submit_product(request):
                     supplier=supplier,
                     quantity=quantity,
                     price=price,
-                    status='Registered'
+                    status='Registered',
                 )
                 product.save()
                 return HttpResponse("Product Registered Successfully")
