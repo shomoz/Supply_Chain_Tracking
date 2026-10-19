@@ -20,6 +20,7 @@ from django.urls import path
 from accounts.views import signUp,signIn
 from supplier.views import register_product, submit_product
 from customer.views import search_product
+from warehouse.views import receive,search,dispatch
 
 urlpatterns = [
     path('admin/', admin.site.urls),
@@ -27,5 +28,8 @@ urlpatterns = [
     path('signin/',signIn,name='signIn'),
     path('register_product/', register_product, name='register_product'),
     path('submit_product/', submit_product, name='submit_product'),
-    path('search_product/',search_product,name="search_product")
+    path('search_product/',search_product,name="search_product"),
+    path("receive/", receive, name="receive"),
+    path("search/", search, name="search"),
+    path("dispatch/", dispatch, name="dispatch"),
 ]

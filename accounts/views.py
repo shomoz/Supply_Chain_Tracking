@@ -101,7 +101,7 @@ def signIn(request):
                 request.session["user_id"]=user.pk
                 request.session["user_role"]=role
                 request.session["user_email"]=email
-                return HttpResponse("Succesfull!!")
+                return redirect("receive")
         form.add_error(None,"Invalid Credentials")
     return render(request,"signIn.html",{"form":form})
 

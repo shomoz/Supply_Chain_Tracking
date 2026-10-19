@@ -1,0 +1,13 @@
+<section class="module result" aria-live="polite">
+  <h2>{{ title|default:"Product details" }}</h2>
+
+  <table>
+    <tbody>
+      <tr><th scope="row">Tracking ID</th><td>{{ product.tracking_id }}</td></tr>
+      <tr><th scope="row">Product name</th><td>{{ product.product_name }}</td></tr>
+      <tr><th scope="row">Quantity</th><td>{{ product.quantity }}</td></tr>
+      <tr><th scope="row">Price per unit</th><td>{{ product.price }}</td></tr>
+      <tr><th scope="row">Status</th><td><span class="badge">{{ product.status }}</span></td></tr>
+    </tbody>
+  </table>
+</section>

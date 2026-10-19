@@ -1,0 +1,56 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Warehouse{% endblock %} | Warehouse administration</title>
+  <link rel="stylesheet" href="{% static 'css/search_product.css' %}">
+  <link rel="stylesheet" href="{% static 'css/warehouse.css' %}">
+  <script src="{% static 'js/theme.js' %}"></script>
+</head>
+<body>
+
+<div id="container">
+
+  <header id="header">
+    <div id="branding">
+      <h1 id="site-name"><a href="{% url 'receive' %}">Warehouse administration</a></h1>
+    </div>
+
+    <div id="user-tools">
+      <span class="theme-switch" role="group" aria-label="Theme">
+        <button type="button" class="theme-btn" data-theme="auto" aria-pressed="false">Auto</button>
+        <button type="button" class="theme-btn" data-theme="light" aria-pressed="false">Light</button>
+        <button type="button" class="theme-btn" data-theme="dark" aria-pressed="false">Dark</button>
+      </span>
+    </div>
+  </header>
+
+  <nav class="main-nav" aria-label="Warehouse sections">
+    <a href="{% url 'receive' %}"  {% block nav_receive %}{% endblock %}>Receive</a>
+    <a href="{% url 'search' %}"   {% block nav_search %}{% endblock %}>Search</a>
+    <a href="{% url 'dispatch' %}" {% block nav_dispatch %}{% endblock %}>Dispatch</a>
+  </nav>
+
+  <nav class="breadcrumbs" aria-label="Breadcrumbs">
+    <a href="{% url 'receive' %}">Home</a> &rsaquo; <span>Products</span> &rsaquo; {% block crumb %}{% endblock %}
+  </nav>
+
+  <main id="content">
+    <h1 class="page-title">{% block heading %}{% endblock %}</h1>
+
+    {% if message %}
+      <p class="successnote" role="status">{{ message }}</p>
+    {% endif %}
+    {% if error %}
+      <p class="errornote" role="alert">{{ error }}</p>
+    {% endif %}
+
+    {% block content %}{% endblock %}
+  </main>
+
+</div>
+
+</body>
+</html>

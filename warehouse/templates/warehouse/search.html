@@ -1,0 +1,14 @@
+{% extends "warehouse/baseWareHouse.html" %}
+
+{% block title %}Search product{% endblock %}
+{% block nav_search %}class="current"{% endblock %}
+{% block crumb %}Search product{% endblock %}
+{% block heading %}Search product{% endblock %}
+
+{% block content %}
+  {% include "warehouse/_tracking_form.html" with legend="Search by tracking ID" help="Enter the tracking ID of the product." button="Search" %}
+
+  {% if product %}
+    {% include "warehouse/_product_result.html" with title="Product found" %}
+  {% endif %}
+{% endblock %}

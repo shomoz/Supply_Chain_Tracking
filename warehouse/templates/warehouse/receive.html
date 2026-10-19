@@ -1,0 +1,14 @@
+{% extends "warehouse/baseWareHouse.html" %}
+
+{% block title %}Receive product{% endblock %}
+{% block nav_receive %}class="current"{% endblock %}
+{% block crumb %}Receive product{% endblock %}
+{% block heading %}Receive product{% endblock %}
+
+{% block content %}
+  {% include "warehouse/_tracking_form.html" with legend="Receive by tracking ID" help="Only products with status Registered can be received." button="Receive" %}
+
+  {% if product %}
+    {% include "warehouse/_product_result.html" with title="Product" %}
+  {% endif %}
+{% endblock %}

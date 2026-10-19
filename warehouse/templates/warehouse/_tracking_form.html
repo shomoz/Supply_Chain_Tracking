@@ -1,0 +1,30 @@
+<form method="post" id="search-form" novalidate>
+  {% csrf_token %}
+
+  <fieldset class="module aligned">
+    <h2>{{ legend }}</h2>
+
+    <div class="form-row">
+      <label for="tracking_id" class="required">Tracking ID:</label>
+      <div class="field-box">
+        <input
+          type="text"
+          id="tracking_id"
+          name="tracking_id"
+          maxlength="100"
+          autocomplete="off"
+          autofocus
+          required
+          value="{{ request.POST.tracking_id|default:'' }}"
+        >
+        <p class="help">{{ help }}</p>
+        <p class="field-error" id="client-error" role="alert" hidden></p>
+      </div>
+    </div>
+  </fieldset>
+
+  <div class="submit-row">
+    <button type="button" class="button secondary" id="clear-btn">Clear</button>
+    <button type="submit" class="button default" id="search-btn">{{ button }}</button>
+  </div>
+</form>

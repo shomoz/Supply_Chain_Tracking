@@ -1,0 +1,14 @@
+{% extends "warehouse/baseWareHouse.html" %}
+
+{% block title %}Dispatch product{% endblock %}
+{% block nav_dispatch %}class="current"{% endblock %}
+{% block crumb %}Dispatch product{% endblock %}
+{% block heading %}Dispatch product{% endblock %}
+
+{% block content %}
+  {% include "warehouse/_tracking_form.html" with legend="Dispatch by tracking ID" help="Only products with status Stored can be dispatched." button="Dispatch" %}
+
+  {% if product %}
+    {% include "warehouse/_product_result.html" with title="Product" %}
+  {% endif %}
+{% endblock %}

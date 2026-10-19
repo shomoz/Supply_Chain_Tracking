@@ -5,6 +5,7 @@ from customer.models import Customer
 from supplier.models import Supplier
 
 # Create your views here.
+
 def register_product(request):
     return render(request,'register_product.html')
 
