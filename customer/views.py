@@ -2,10 +2,23 @@ from django.shortcuts import render, redirect
 from customer.models import Customer
 from warehouse.models import Product
 
+def get_customer(request):
+    if request.session.get("user_role")!= "customer":
+        return None
+    customer_id=request.session.get("user_id")
+    if customer_id is None:
+        request.session.flush()
+        return None
+    customer=Customer.objects.filter(pk=customer_id).first()
+    if customer is None:
+        request.session.flush()
+        return None
+
 
 def search_product(request):
     # Auth check
-    if request.session.get("user_role") != "customer":
+    customer=get_customer(request)
+    if customer is None:
         return redirect("signIn")
 
     customer_id = request.session.get("user_id")

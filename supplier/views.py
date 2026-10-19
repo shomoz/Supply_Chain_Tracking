@@ -5,14 +5,39 @@ from customer.models import Customer
 from supplier.models import Supplier
 
 # Create your views here.
+def get_supplier(request):
+    if request.session.get("user_role") != "supplier":
+        return None
+
+    supplier_id = request.session.get("user_id")
+
+    if supplier_id is None:
+        request.session.flush()
+        return None
+
+    supplier = Supplier.objects.filter(pk=supplier_id).first()
+
+    if supplier is None:
+        request.session.flush()
+        return None
+
+    return supplier
 
 def register_product(request):
+    supplier = get_supplier(request)
+
+    if supplier is None:
+        return redirect("signIn")    
     return render(request,'register_product.html')
 
 def submit_product(request):
+    supplier = get_supplier(request)
+    
+    if supplier is None:
+        return redirect("signIn") 
 
-    if (request.session.get('user_role')!='supplier'):
-        return redirect("signIn")
+    #if (request.session.get('user_role')!='supplier'):
+    #    return redirect("signIn")
 
     supplier_id=request.session.get("user_id")
     supplier=Supplier.objects.filter(pk=supplier_id).first()
