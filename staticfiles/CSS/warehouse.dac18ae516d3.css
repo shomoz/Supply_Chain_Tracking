@@ -1,0 +1,41 @@
+/* ---------- Success message ---------- */
+.successnote {
+  margin: 0 0 20px;
+  padding: 10px 12px;
+  font-weight: 700;
+  color: var(--success-fg);
+  background: var(--success-bg);
+  border: 1px solid var(--success-fg);
+  border-radius: 4px;
+}
+
+/* ---------- Section nav (Receive / Search / Dispatch) ---------- */
+.main-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  padding: 0 40px;
+  background: var(--secondary);
+  border-top: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.main-nav a {
+  padding: 9px 16px;
+  color: #c4dce8;
+  font-size: 0.8125rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  border-bottom: 3px solid transparent;
+}
+
+.main-nav a:hover { color: #fff; }
+
+.main-nav a.current {
+  color: var(--accent);
+  border-bottom-color: var(--accent);
+  font-weight: 600;
+}
+
+@media (max-width: 767px) {
+  .main-nav { padding: 0 15px; }
+}
