@@ -23,6 +23,7 @@ from customer.views import search_product
 from warehouse.views import receive,search,dispatch
 
 urlpatterns = [
+    path('', signIn, name='home'),
     path('admin/', admin.site.urls),
     path('signup/',signUp,name="signUp"),
     path('signin/',signIn,name='signIn'),
