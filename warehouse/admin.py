@@ -7,7 +7,7 @@ from warehouse.models import WareHouseManager,Product
 
 @admin.register(Product)
 class ProductAdmin(admin.ModelAdmin):
-    list_display = ('product_id', 'product_name')
+    list_display = ('product_id', 'product_name','tracking_id')
     search_fields = ('product_name','product_id')
     list_filter = ('status', 'received_date', 'dispatched_date', 'customer')
 

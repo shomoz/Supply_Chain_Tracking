@@ -1,6 +1,7 @@
 from django.shortcuts import render, redirect
 from customer.models import Customer
 from warehouse.models import Product
+import uuid
 
 def get_customer(request):
     if request.session.get("user_role")!= "customer":
@@ -19,18 +20,9 @@ def get_customer(request):
 
 def search_product(request):
     # Auth check
-    customer=get_customer(request)
-    if customer is None:
-        return redirect("signIn")
+    customer = get_customer(request)
 
-    customer_id = request.session.get("user_id")
-    if customer_id is None:
-        request.session.flush()
-        return redirect("signIn")
-
-    customer = Customer.objects.filter(pk=customer_id).first()
     if customer is None:
-        request.session.flush()
         return redirect("signIn")
 
     product = None
@@ -42,11 +34,20 @@ def search_product(request):
         tracking_id = request.POST.get("Order_id", "").strip()
 
         if tracking_id:
-            product = Product.objects.filter(
-                tracking_id=tracking_id, customer_id=customer_id
-            ).first()
-            if product is None:
-                error = "No product found with that tracking ID."
+            try:
+                tracking_id = uuid.UUID(tracking_id)
+
+                product = Product.objects.filter(
+                    tracking_id=tracking_id,
+                    customer=customer
+                ).first()
+
+                if product is None:
+                    error = "No product found with that tracking ID."
+
+            except ValueError:
+                error = "Invalid tracking ID."
+
         else:
             error = "Please enter a tracking ID."
 
